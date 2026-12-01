@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio — ASCII Atelier</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+
+  <a class="back-home" href="index.html" title="Back to Landing Page">← Home</a>
+
+  <div id="studioBar" class="studio-bar" hidden>
+    <button type="button" data-action="calib">Calibrate</button>
+    <button type="button" data-action="name">Name</button>
+    <button type="button" data-action="theme">Theme</button>
+    <button type="button" data-action="save">Save</button>
+  </div>
+
+  <!-- Shown only when no photo is embedded yet -->
+  <div id="welcome" hidden>
+    <h1>ASCII Atelier</h1>
+    <p>Turn any photo into a living, breathing portrait made of characters.<br />
+       Your photo stays on your computer: nothing is uploaded.</p>
+    <input id="nameInput" class="name-input" type="text" maxlength="40" placeholder="Enter your name (optional)" autocomplete="off" />
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*,.heic,.heif" hidden /></label>
+    <p class="small">or drop one anywhere on this page · JPG, PNG, HEIC</p>
+  </div>
+
+  <div id="nameEditor" hidden>
+    <input id="nameEditorInput" class="name-input" type="text" maxlength="40" placeholder="Type a name (empty to hide)" autocomplete="off" />
+    <span class="hint">Enter to save · Esc to cancel</span>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+</body>
+</html>

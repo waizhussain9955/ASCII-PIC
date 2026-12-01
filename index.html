@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASCII Atelier — Living Typography Portraits</title>
+  <meta name="description" content="Turn any portrait photo into living, breathing ASCII art in your browser. Supports JPG, PNG, and iPhone HEIC with zero uploads." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="ASCII Atelier Logo" />
+        <span class="brand-text">
+          <span class="brand-name">ASCII Atelier</span>
+          <span class="brand-sub">Living Type Portraits</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#controls">Controls</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm nav-cta" href="studio.html">Launch Studio →</a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#controls">Controls</a>
+        <a class="btn btn-primary btn-sm" href="studio.html">Launch Studio →</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">100% Client-Side · Zero Dependencies · MIT</span>
+          <h1>Turn Any Portrait Into <em>Living</em> ASCII Art.</h1>
+          <p class="hero-lead">
+            A classic, privacy-first canvas studio that transforms your photo into luminous ASCII typography —
+            breathing gently, blinking, following your cursor, and swaying strand by strand.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="studio.html">Open Portrait Studio →</a>
+            <a class="btn btn-outline" href="#features">Explore Features</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Formats</span>
+              <span class="meta-value">JPG · PNG · HEIC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Privacy</span>
+              <span class="meta-value">Runs Locally in Browser</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Export</span>
+              <span class="meta-value">Instant High-DPI PNG</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-card" aria-label="Interactive ASCII Portrait Preview">
+          <div class="preview-bar">
+            <div class="dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>live-preview.canvas</span>
+            <button id="previewThemeBtn" class="preview-toggle" type="button">Dark Theme</button>
+          </div>
+          <div class="preview-stage">
+            <canvas id="heroPreview" aria-label="Interactive animated ASCII portrait preview"></canvas>
+          </div>
+          <div class="preview-caption">
+            <span>Move cursor for gaze · Click for ripple</span>
+            <span>60 FPS Canvas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Craftsmanship</div>
+          <h2>Built with plain HTML, CSS &amp; Canvas 2D.</h2>
+          <p>No frameworks, no build pipeline, and no external backend — every pixel is sampled, shaded, and animated directly on your device.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-glyph">@</div>
+            <h3>Decode Reveal &amp; Bloom</h3>
+            <p>Opens with a subtle camera pull-back from the eyes while scrambled glyphs settle outward from the face with soft optical glow.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glyph">0</div>
+            <h3>Blinking &amp; Cursor Gaze</h3>
+            <p>3-click calibration lets the portrait naturally blink every few seconds and follow your pointer around the screen.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glyph">~</div>
+            <h3>Breathing &amp; Wind Strands</h3>
+            <p>The lower silhouette rises and sways calmly while outer hair strands and 4×4 subpixel flyaways flutter in the breeze.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glyph">%</div>
+            <h3>JPG, PNG &amp; iPhone HEIC</h3>
+            <p>Drop standard images or Apple <code>.heic</code> / <code>.heif</code> photos directly — decoded locally in browser with zero server uploads.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glyph">N</div>
+            <h3>Custom Name &amp; Themes</h3>
+            <p>Add a decoded signature title beneath your portrait and switch cleanly between Dark Glow and Paper Ink modes.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glyph">*</div>
+            <h3>Permanent Embed &amp; PNG Save</h3>
+            <p>Export any frame in crisp Retina resolution with one keystroke, or bake your photo into <code>my-portrait.js</code> for instant loading.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Workflow</div>
+          <h2>From photo to living portrait in three steps.</h2>
+          <p>Everything takes under thirty seconds in Chrome, Edge, Firefox, or Safari.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 01</div>
+            <h3>Choose or Drop a Photo</h3>
+            <p>Launch the Studio, optionally type a display name, and select or drag-and-drop any JPG, PNG, or HEIC portrait.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">STEP 02</div>
+            <h3>Calibrate Eyes &amp; Chin</h3>
+            <p>Press <strong>C</strong> and click the left eye, right eye, and chin to activate natural blinking and cursor eye-tracking.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">STEP 03</div>
+            <h3>Interact, Theme &amp; Export</h3>
+            <p>Move your cursor, click for expanding light ripples, toggle Paper mode with <strong>T</strong>, or press <strong>S</strong> to download a PNG.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="controls" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Studio Reference</div>
+          <h2>Interactive controls at your fingertips.</h2>
+          <p>Use these shortcuts anytime inside the Portrait Studio.</p>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-row">
+            <div class="kbd">Move</div>
+            <div>
+              <strong>Cursor Spotlight &amp; Gaze</strong>
+              <span>Soft ripples follow your pointer while the portrait's eyes track you.</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="kbd">Click</div>
+            <div>
+              <strong>Expanding Light Ripple</strong>
+              <span>Sends a radial shockwave of motion and brightness across glyphs.</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="kbd">C</div>
+            <div>
+              <strong>3-Point Calibration</strong>
+              <span>Click left eye, right eye, and chin; copies settings to clipboard.</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="kbd">N</div>
+            <div>
+              <strong>Add / Edit Name</strong>
+              <span>Live editor for the decoded signature title beneath the portrait.</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="kbd">T</div>
+            <div>
+              <strong>Toggle Dark / Paper Theme</strong>
+              <span>Switch between luminous characters on black and ink on light paper.</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="kbd">S</div>
+            <div>
+              <strong>Save High-DPI PNG</strong>
+              <span>Downloads the current animated frame (with your name) as an image.</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="kbd">R</div>
+            <div>
+              <strong>Replay Reveal</strong>
+              <span>Restarts the opening camera pull-back and scramble decode effect.</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="kbd">D</div>
+            <div>
+              <strong>Debug Geometry Overlay</strong>
+              <span>Shows the photo at 40% opacity with calibrated eye and face guides.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Ready to bring your portrait to life?</h2>
+            <p>Open the full-screen ASCII Atelier studio right now — your photos never leave your computer.</p>
+          </div>
+          <a class="btn btn-primary" href="studio.html">Launch Studio →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="ASCII Atelier" />
+        <span>ASCII Atelier</span>
+      </div>
+      <span>100% Client-Side · Plain HTML, CSS &amp; Canvas 2D · MIT License</span>
+      <div class="footer-links">
+        <a href="studio.html">Studio</a>
+        <a href="info.md">Technical Docs</a>
+        <a href="README.md">README</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

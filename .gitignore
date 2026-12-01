@@ -1,0 +1,18 @@
+# Local embedded portrait & personal photos (keep private!)
+my-portrait.js
+*.heic
+*.HEIC
+*.heif
+*.HEIF
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.png
+*.PNG
+*.webp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
